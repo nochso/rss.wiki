@@ -6,7 +6,7 @@
 - mark entries as read/unread
 - push notifications for new entries
   - allow limiting this to specific feeds
-- search title, content
+- filter by title, content, read, unread, favorites
 - bookmarking/favorite entries
 - fetch and cache the actual articles incl. CSS and images for offline viewing. sync with server when available.
   - use SHA hash of cached file content as cache key for deduplication of common files
