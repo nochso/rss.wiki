@@ -16,3 +16,38 @@
 # dunno
 - organize feeds using category tree or tags
 - look into newer stuff like [WebSub](https://en.wikipedia.org/wiki/WebSub)
+
+# Tables
+Tags
+  - name: char(20)
+  - foreign keys: user_id
+  - unique compound index on name, user_id
+Feeds
+  - name: char(30)
+  - url: char(TODO: find out if 255 is enough)
+  - foreign keys: user_id
+FeedTags
+  - foreign keys: feed_id, tag_id
+Users TODO
+
+# Routes
+content type: application/json
+path prefix: /api/v1
+path: /feeds
+- GET: list subscribed feeds
+  - [{ id: 1, name: 'PowerfulJRE', tag_ids: [1, 2] }]
+- POST: add new feed
+  - { name: 'The Royal Institution', url: 'https://some.url', tag_ids: [1] }
+path: feeds/:id
+- PUT: replace the feed, body: see POST
+- DELETE: delete the feed
+
+path: /tags
+TODO: can the user change & save the order of tags?
+- GET: list user's tags
+  - [{ id: 1, name: 'youtube' }]
+- POST: add a new tag
+  - { name: 'some name' }
+path: tags/:id
+- PUT: replace the tag, body: see POST
+- DELETE: delete the tag
