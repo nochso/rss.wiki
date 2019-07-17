@@ -22,12 +22,15 @@ Tags
   - name: char(20)
   - foreign keys: user_id
   - unique compound index on name, user_id
+
 Feeds
   - name: char(30)
   - url: char(TODO: find out if 255 is enough)
   - foreign keys: user_id
+
 FeedTags
   - foreign keys: feed_id, tag_id
+
 Users TODO
 
 # Routes
