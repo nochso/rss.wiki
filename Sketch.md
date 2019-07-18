@@ -1,4 +1,5 @@
-# yes pls
+# Features
+## yes pls
 
 - multiple users
 - CRUD of subscribed feeds
@@ -13,9 +14,10 @@
 - import feed list from YouTube [Subscription manager > Export subscriptions](https://www.youtube.com/subscription_manager)
 - play podcasts and videos in browser and remember last position
 
-# dunno
+## dunno
 - organize feeds using category tree or tags
 - look into newer stuff like [WebSub](https://en.wikipedia.org/wiki/WebSub)
+
 
 # Tables
 Tags
@@ -24,12 +26,15 @@ Tags
   - unique compound index on name, user_id
 
 Feeds
-  - name: char(30)
-  - url: char(TODO: find out if 255 is enough)
-  - foreign keys: user_id
+  - name: char(TODO: consider RSS specification)
+  - url: char(TODO: see above)
+  - unique index on url
 
-FeedTags
-  - foreign keys: feed_id, tag_id
+UserFeeds (-> Subscriptions?)
+  - foreign keys: user_id, feed_id
+
+UserFeedTags (-> SubscriptionTags?)
+  - foreign keys: user_feed_id, tag_id
 
 Users TODO
 
@@ -38,26 +43,25 @@ content type: application/json
 
 path prefix: /api/v1
 
-path: /feeds
-
-- GET: list subscribed feeds
+path: /subscriptions
+- GET: list subscriptions, subscriptionTags for the subscription
   - [{ id: 1, name: 'PowerfulJRE', tag_ids: [1, 2] }]
-- POST: add new feed
-  - { name: 'The Royal Institution', url: 'https://some.url', tag_ids: [1] }
+- POST: add new subscription, add new subscriptionTags, add new feed if it does not exist yet
+  - { url: 'https://some.url', tag_ids: [1] }
 
-path: feeds/:id
-- PUT: replace the feed, body: see POST
-- DELETE: delete the feed
+path: /subscriptions/:id
+- PATCH: update subscriptionTags for the subscription
+  - { tag_ids: [1] }
+- DELETE: delete the subscription and its subscriptionTags
 
 path: /tags
-
 TODO: can the user change & save the order of tags?
-
 - GET: list user's tags
   - [{ id: 1, name: 'youtube' }]
 - POST: add a new tag
   - { name: 'some name' }
 
-path: tags/:id
+path: /tags/:id
 - PUT: replace the tag, body: see POST
 - DELETE: delete the tag
+
