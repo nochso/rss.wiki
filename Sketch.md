@@ -44,8 +44,10 @@ Items
   - description? TODO needs UI
   - foreign keys: feed_id
 
-TouchedItems
-  - enum status: read, bookmarked
+ReadItems
+  - foreign keys: user_id, item_id
+
+BookmarkedItems
   - foreign keys: user_id, item_id
 
 Users
@@ -83,8 +85,8 @@ path: /items
   - [{ id: 1, title: 'The Battery Inside Out', link: 'https://some.url', published_date: '2019-07-20T19:30:45+09:00', subscription_id: 123 }, ...]
   - ?status
     - optional query parameter
-    - filter by TouchedItems
-      - e.g. unread, bookmarked?
+    - filter by ReadItems or BookmarkedItems
+      - e.g. 'unread' or 'bookmarked'
   - ?subscription_ids
     - optional query parameter
     - filter by subscription_ids
