@@ -18,25 +18,38 @@
 - organize feeds using category tree or tags
 - look into newer stuff like [WebSub](https://en.wikipedia.org/wiki/WebSub)
 
-
 # Tables
 Tags
-  - name: char(20)
+  - name
   - foreign keys: user_id
   - unique compound index on name, user_id
 
 Feeds
-  - name: char(TODO: consider RSS specification)
-  - url: char(TODO: see above)
-  - unique index on url
+  - title
+  - link
+  - description? TODO needs UI
+  - icon? TODO needs UI
+  - unique index on link
 
-UserFeeds (-> Subscriptions?)
+Subscriptions
   - foreign keys: user_id, feed_id
 
-UserFeedTags (-> SubscriptionTags?)
-  - foreign keys: user_feed_id, tag_id
+SubscriptionTags
+  - foreign keys: subscription_id, tag_id
 
-Users TODO
+Items
+  - title
+  - link
+  - published_date
+  - description? TODO needs UI
+  - foreign keys: feed_id
+
+TouchedItems
+  - enum touched: read, bookmarked
+  - foreign keys: user_id, item_id
+
+Users
+  - email
 
 # Routes
 content type: application/json
@@ -45,9 +58,9 @@ path prefix: /api/v1
 
 path: /subscriptions
 - GET: list subscriptions, subscriptionTags for the subscription
-  - [{ id: 1, name: 'PowerfulJRE', tag_ids: [1, 2] }]
+  - [{ id: 1, title: 'PowerfulJRE', tag_ids: [1, 2] }]
 - POST: add new subscription, add new subscriptionTags, add new feed if it does not exist yet
-  - { url: 'https://some.url', tag_ids: [1] }
+  - { link: 'https://some.url', tag_ids: [1] }
 
 path: /subscriptions/:id
 - PATCH: update subscriptionTags for the subscription
@@ -59,9 +72,22 @@ TODO: can the user change & save the order of tags?
 - GET: list user's tags
   - [{ id: 1, name: 'youtube' }]
 - POST: add a new tag
-  - { name: 'some name' }
+  - { name: 'tech news' }
 
 path: /tags/:id
 - PUT: replace the tag, body: see POST
 - DELETE: delete the tag
 
+path: /items
+- GET: list items of subscribed feeds
+  - [{ id: 1, title: 'The Battery Inside Out', link: 'https://some.url', published_date: '2019-07-20T19:30:45+09:00', subscription_id: 123 }, ...]
+  - ?status
+    - optional query parameter
+    - filter by TouchedItems
+      - e.g. unread, bookmarked?
+  - ?subscription_ids
+    - optional query parameter
+    - filter by subscription_ids
+      - e.g. [123, 124]
+
+TODO: API for read / bookmarked item status
