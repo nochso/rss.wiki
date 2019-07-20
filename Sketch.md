@@ -45,7 +45,7 @@ Items
   - foreign keys: feed_id
 
 TouchedItems
-  - enum touched: read, bookmarked
+  - enum status: read, bookmarked
   - foreign keys: user_id, item_id
 
 Users
